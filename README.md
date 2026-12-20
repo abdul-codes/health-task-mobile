@@ -1,50 +1,95 @@
-# Welcome to your Expo app 👋
+# MedicTask Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native (Expo) mobile client for **MedicTask**, a healthcare task-management system for hospital teams. The app lets clinical staff manage tasks, patients and medical history, and receive notifications — backed by the [MedicTask API](https://github.com/abdul-codes/health-task-backend).
 
-## Get started
+---
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- **Authentication** — login and registration against the MedicTask API; access and refresh tokens persisted with Zustand + MMKV storage, with axios refresh handling.
+- **Dashboard** — overview of tasks and recent activity.
+- **Tasks** — task list, detail view, creation form (title, description, priority, due date, assignee, patient) validated with Zod; status and assignment controls.
+- **Patients** — patient list, registration form, detail view with medical-history timeline and attachments.
+- **Users & profile** — staff directory, profile view/update, password change.
+- **Notifications** — in-app notification list and Expo push notifications (tap-to-navigate handling).
+- **Connectivity aware** — network status hook (`@react-native-community/netinfo`) and persisted query cache for a smoother experience on unreliable connections.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## Stack
 
-In the output, you'll find options to open the app in a
+| Layer | Technology |
+| --- | --- |
+| Runtime | Expo SDK 54 (React Native 0.81, Hermes) |
+| Navigation | Expo Router 6 (file-based routing) |
+| Language | TypeScript |
+| Styling | NativeWind 4 / Tailwind CSS |
+| Data fetching | TanStack Query 5 + AsyncStorage persister |
+| Client state | Zustand (auth) |
+| Storage | react-native-mmkv, AsyncStorage |
+| HTTP / realtime | Axios, Socket.IO client |
+| Validation | Zod |
+| Notifications | expo-notifications |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project Structure
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+app/
+├── (auth)/            # login, register
+├── (tabs)/            # dashboard, tasks, patients, users, profile
+│   ├── tasks/         # list, create, detail
+│   └── patients/      # list, create, detail
+├── notifications/     # notification list
+└── _layout.tsx        # providers (query client, auth bootstrap, notifications)
+components/            # shared UI (SafeScreen)
+hooks/                 # useAuth, useTasks, useNotification, useNetworkStatus
+lib/                   # api client, socket client, query client, storage, types, validations
+assets/                # app icons and images
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## Getting Started
 
-To learn more about developing your project with Expo, look at the following resources:
+### Prerequisites
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Node.js 18+
+- Expo Go app (or a development build) on a device/emulator
+- The [MedicTask API](https://github.com/abdul-codes/health-task-backend) running locally
 
-## Join the community
+### Setup
 
-Join our community of developers creating universal apps.
+```bash
+git clone https://github.com/abdul-codes/health-task-mobile.git
+cd health-task-mobile
+npm install
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### API URL
+
+Create a `.env` file in the project root:
+
+```bash
+EXPO_PUBLIC_API_URL=http://localhost:8000
+```
+
+- In development, if `EXPO_PUBLIC_API_URL` is unset, the app automatically targets the Expo/Metro LAN host on port `8000` (`http://<lan-ip>:8000`), falling back to `10.0.2.2` (Android emulator) or `localhost` (iOS simulator).
+- Production/EAS builds require `EXPO_PUBLIC_API_URL` to be set.
+
+### Useful Scripts
+
+| Command | Description |
+| --- | --- |
+| `npx expo start` | Start the Expo dev server |
+| `npm run android` / `npm run ios` | Build and run a native dev build |
+| `npm run web` | Start the web target |
+| `npm run lint` | Run Expo ESLint |
+
+---
+
+## Related Projects
+
+- [MedicTask API](https://github.com/abdul-codes/health-task-backend) — Express + TypeScript + Prisma backend.
