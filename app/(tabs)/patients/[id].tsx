@@ -171,6 +171,20 @@ export default function PatientDetailScreen() {
               </View>
             </View>
           </View>
+          <Link
+            href={{
+              pathname: "/appointments/create",
+              params: { patientId: patient.id, patientName: patient.name },
+            } as any}
+            asChild
+          >
+            <TouchableOpacity className="mt-4 flex-row items-center justify-center rounded-xl bg-blue-600 px-4 py-3">
+              <Ionicons name="calendar-outline" size={18} color="#fff" />
+              <Text className="ml-2 font-semibold text-white">
+                Schedule appointment
+              </Text>
+            </TouchableOpacity>
+          </Link>
         </View>
         <Text className="text-xl font-bold text-gray-800 mt-8 mb-2 px-1">
           Tasks ({patientInfo.taskCount})

@@ -61,6 +61,45 @@ export interface Patient {
   createdBy: User;
 }
 
+// Appointment scheduling
+export enum AppointmentStatus {
+  SCHEDULED = "SCHEDULED",
+  COMPLETED = "COMPLETED",
+  CANCELLED = "CANCELLED",
+  NO_SHOW = "NO_SHOW",
+}
+
+export interface Appointment {
+  id: string;
+  title: string;
+  reason?: string | null;
+  notes?: string | null;
+  scheduledAt: string;
+  durationMinutes: number;
+  status: AppointmentStatus;
+  location?: string | null;
+  patient: {
+    id: string;
+    name: string;
+    roomNumber?: string | null;
+    dob?: string;
+  };
+  assignedTo?: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    role: string;
+  } | null;
+  createdBy?: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    role: string;
+  } | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 // Notification interface
 export interface Notification {
   id: string;
